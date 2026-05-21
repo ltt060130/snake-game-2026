@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇小游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🐍 贪吃蛇小游戏</h1>
+        
+        <div class="score-panel">
+            <div class="score-item">
+                <span class="label">当前得分</span>
+                <span class="value" id="currentScore">0</span>
+            </div>
+            <div class="score-item">
+                <span class="label">最高分</span>
+                <span class="value" id="highScore">0</span>
+            </div>
+        </div>
+
+        <div class="game-container">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div class="game-over" id="gameOver">
+                <div class="game-over-content">
+                    <h2>游戏结束</h2>
+                    <p>最终得分: <span id="finalScore">0</span></p>
+                    <button class="btn btn-primary" onclick="restartGame()">再来一局</button>
+                </div>
+            </div>
+            <div class="game-paused" id="gamePaused">
+                <div class="game-paused-content">
+                    <h2>游戏暂停</h2>
+                    <button class="btn btn-primary" onclick="togglePause()">继续游戏</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn" onclick="startGame()">开始游戏</button>
+            <button class="btn btn-secondary" id="pauseBtn" onclick="togglePause()" disabled>暂停</button>
+            <button class="btn btn-danger" id="restartBtn" onclick="restartGame()" disabled>重新开始</button>
+        </div>
+
+        <div class="instructions">
+            <h3>操作说明</h3>
+            <ul>
+                <li>⬆️ ⬇️ ⬅️ ➡️ 或 WASD - 控制蛇的移动方向</li>
+                <li>空格键 - 暂停/继续游戏</li>
+                <li>目标：控制蛇吃掉红色食物，避免撞墙或撞到自身</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
